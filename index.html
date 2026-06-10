@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إمبراطورية ملوك المسابقات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --secondary: #ff3300;
+            --dark-bg: #0f0c1b;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1a1235 0%, var(--dark-bg) 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 12, 27, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 20px 60px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #b3b3b3;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #000;
+            box-shadow: 0 4px 20px rgba(255, 51, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 51, 0, 0.6);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2rem; }
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        /* Registration Form */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            transition: 0.3s;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+        }
+
+        .form-control:focus + i {
+            color: var(--primary);
+        }
+
+        /* Live Feed / Posts Section */
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .post-card:hover {
+            border-color: rgba(255, 204, 0, 0.3);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .post-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .post-meta h4 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .post-meta span {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .post-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            white-space: pre-line;
+            margin-bottom: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        /* Admin / Owner Info Footer Card */
+        .owner-card {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: linear-gradient(135deg, rgba(255,204,0,0.05) 0%, rgba(255,51,0,0.05) 100%);
+        }
+
+        .owner-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .owner-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Success/Error Alerts */
+        .alert {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .alert-success { background: rgba(37, 211, 102, 0.2); color: #25d366; border: 1px solid #25d366; }
+        .alert-error { background: rgba(255, 51, 0, 0.2); color: #ff3300; border: 1px solid #ff3300; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="k.png" alt="لوجو الإمبراطورية" onerror="this.src='https://via.placeholder.com/150'">
+                <div class="logo-text">إمبراطورية ملوك المسابقات 👑</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#register">التسجيل</a>
+                <a href="#feed">المسابقات الحالية</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>👑 إمــبــراطــوريــة مــلــوك مــســابــقــات 🔥</h1>
+        <p>المنصة الرسمية والأقوى لإدارة وتنسيق مسابقات الواتساب الضخمة. تحديات حية، منافسات شرسة، وجوائز لا تنتهي مع ملوك اللعبة. انضم الآن وثبّت مكانك في ساحة الأبطال!</p>
+        <a href="https://whatsapp.com/channel/0029VbDCYQ40G0Xk18k2F825" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> تابعنا على قناة الواتساب
+        </a>
+    </section>
+
+    <main class="main-grid">
+        
+        <section class="card" id="register" style="height: fit-content;">
+            <div class="card-title">
+                <i class="fas fa-user-plus"></i>
+                <h2>بوابة التسجيل في المسابقة</h2>
+            </div>
+            <p style="color: #aaa; margin-bottom: 20px; font-size: 0.9rem;">سجل بياناتك الآن لتنضم فوراً إلى قائمة المتسابقين المعتمدين.</p>
+            
+            <div id="alert-success" class="alert alert-success">تم تسجيلك بنجاح في الإمبراطورية! 🔥</div>
+            <div id="alert-error" class="alert alert-error">برجاء إدخال بيانات صحيحة! ❌</div>
+
+            <form id="regForm">
+                <div class="form-group">
+                    <input type="text" id="username" class="form-control" placeholder="الاسم المربع الكامل" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" class="form-control" placeholder="رقم الواتساب (مثال: 01xxxxxxxxx)" required>
+                    <i class="fas fa-phone"></i>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-paper-plane"></i> إرسال البيانات وتأكيد الاشتراك
+                </button>
+            </form>
+        </section>
+
+        <section class="card" id="feed">
+            <div class="card-title">
+                <i class="fas fa-bullhorn"></i>
+                <h2>ساحة الإعلانات والمسابقات</h2>
+            </div>
+            
+            <div class="feed-container" id="postsContainer">
+                <div class="post-card">
+                    <div class="post-header">
+                        <img src="k.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150'">
+                        <div class="post-meta">
+                            <h4>إمبراطورية ملوك المسابقات</h4>
+                            <span>منشور مثبت</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        مرحباً بكم في الإمبراطورية! 🔥 
+                        هنا سيتم نشر أحدث كود للمسابقات، الشروط، وقوائم الفائزين أولاً بأول. تأكد من مراجعة هذه الصفحة بشكل مستمر لضمان عدم تفويت أي تحدي.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card owner-card">
+            <div class="owner-info">
+                <div class="owner-icon"><i class="fas fa-crown"></i></div>
+                <div>
+                    <h3 style="font-weight: 700;">مؤسس ومدير الإمبراطورية</h3>
+                    <p style="color: #aaa; font-size: 0.9rem;">كابتن / سيف</p>
+                </div>
+            </div>
+            <a href="https://wa.me/201275060036" target="_blank" class="btn btn-whatsapp" style="background: #128C7E;">
+                <i class="fab fa-whatsapp"></i> تواصل مع سيف مباشر
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة لـ ⫷ 𝐊𝐞𝐦𝐨 ⫸</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // الـ Config الخاص بك
+        const firebaseConfig = {
+            apiKey: "AIzaSyDQ0P-woq1eyypJiF0T1fY8VwRrpWh3NJg",
+            authDomain: "mashi-94ebe.firebaseapp.com",
+            databaseURL: "https://mashi-94ebe-default-rtdb.firebaseio.com",
+            projectId: "mashi-94ebe",
+            storageBucket: "mashi-94ebe.firebasestorage.app",
+            messagingSenderId: "426242977612",
+            appId: "1:426242977612:web:e70dbf45d5c0032af569e9",
+            measurementId: "G-46ZXB31FLG"
+        };
+
+        // تهيئة الـ Firebase والـ Database
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const regForm = document.getElementById('regForm');
+        const alertSuccess = document.getElementById('alert-success');
+        const alertError = document.getElementById('alert-error');
+        const postsContainer = document.getElementById('postsContainer');
+
+        // المنشور الافتراضي الثابت لمنع الفراغ بالصفحة
+        const defaultPostHtml = `
+            <div class="post-card">
+                <div class="post-header">
+                    <img src="k.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150'">
+                    <div class="post-meta">
+                        <h4>إمبراطورية ملوك المسابقات</h4>
+                        <span>منشور مثبت</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    مرحباً بكم في الإمبراطورية! 🔥 
+                    هنا سيتم نشر أحدث كود للمسابقات، الشروط، وقوائم الفائزين أولاً بأول. تأكد من مراجعة هذه الصفحة بشكل مستمر لضمان عدم تفويت أي تحدي.
+                </div>
+            </div>
+        `;
+
+        // 1. نظام إرسال بيانات المشترك الفوري والآمن
+        regForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (username === "" || phone === "") {
+                showAlert(alertError);
+                return;
+            }
+
+            try {
+                // دفع البيانات مباشرة كـ Object داخل الـ push لضمان استجابة سريعة جداً من الـ Realtime Database
+                await push(ref(db, 'competitors'), {
+                    name: username,
+                    phone: phone,
+                    registeredAt: new Date().toISOString()
+                });
+
+                // تفعيل رسالة النجاح وتصفير الحقول
+                showAlert(alertSuccess);
+                regForm.reset();
+            } catch (error) {
+                console.error("Firebase Submit Error: ", error);
+                showAlert(alertError);
+            }
+        });
+
+        // دالة إظهار التنبيهات
+        function showAlert(element) {
+            element.style.display = 'block';
+            setTimeout(() => { element.style.display = 'none'; }, 5000);
+        }
+
+        // 2. نظام جلب واستماع المنشورات الحي من السيرفر
+        const postsRef = ref(db, 'posts');
+        onValue(postsRef, (snapshot) => {
+            const data = snapshot.val();
+            
+            // إعادة ضبط المحتويات بالمنشور الثابت أولاً
+            postsContainer.innerHTML = defaultPostHtml;
+
+            if (data) {
+                // تحويل المنشورات من كائنات إلى مصفوفة لترتيبها من الأحدث للأقدم
+                const postsArray = Object.keys(data).map(key => data[key]).reverse();
+                
+                postsArray.forEach(post => {
+                    const postCard = document.createElement('div');
+                    postCard.className = 'post-card';
+                    
+                    let imageHtml = post.imageUrl ? `<img src="${post.imageUrl}" class="post-image" alt="Post Image">` : '';
+                    let postTime = post.timestamp ? new Date(post.timestamp).toLocaleDateString('ar-EG') : 'الآن';
+
+                    postCard.innerHTML = `
+                        <div class="post-header">
+                            <img src="k.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150'">
+                            <div class="post-meta">
+                                <h4>إمبراطورية ملوك المسابقات</h4>
+                                <span>${postTime}</span>
+                            </div>
+                        </div>
+                        <div class="post-content">${post.text}</div>
+                        ${imageHtml}
+                    `;
+                    postsContainer.appendChild(postCard);
+                });
+            }
+        }, (error) => {
+            console.error("Firebase Realtime Read Error: ", error);
+        });
+    </script>
+</body>
+</html>
